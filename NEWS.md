@@ -82,6 +82,13 @@ Figures, tables and Makefile:
   (sdmTMB) and `make_figure_S12.R`; `make_figure_S3.R`, `make_figure_S7.R` and
   `make_figure_S11.R` are new.
 * In-figure labels say control instead of placebo (Figures 3, S1 and S12).
+* All figure text is set in DejaVu Sans. Text drawn inside the panels (labels,
+  annotations and panel tags) used to take the default sans-serif font of the
+  machine, so the figures differed between machines; `figstyle.R` now sets the
+  family for these layers as well. Figures 3, 6, S1, S3, S7 and S12 are redrawn
+  with no change other than their text. So that the labels keep their place in
+  the wider typeface, the park labels of Figures 6 and S7 are slightly smaller
+  and the tag of Figure S3(f) is on two lines.
 * Supplement Tables S12 to S14 are new and the former Tables S12 to S19 are S15
   to S22.
 * `make case` also runs the corridor geometry. `make sensitivity` runs the four

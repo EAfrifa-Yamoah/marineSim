@@ -15,7 +15,7 @@ panel <- function(col, name, breaks, yaxis = TRUE) {
   p <- ggplot() + geom_polygon(data = coast_df, aes(lon, lat, group = id), fill = "#e9e4d8", colour = "grey55", linewidth = 0.2) +
     geom_point(data = g, aes(longitude, latitude, colour = .data[[col]]), shape = 15, size = 1.55) +
     geom_point(data = s, aes(longitude, latitude, shape = "Monitoring site"), size = 1.5, fill = "white", colour = "black", stroke = 0.45) +
-    geom_text(data = lab, aes(pmax(lon0 + 0.03, longitude - 0.42), latitude, label = region), size = 2.5, fontface = "bold", hjust = 0) +
+    geom_text(data = lab, aes(pmax(lon0 + 0.03, longitude - 0.42), latitude, label = region), size = 2.3, fontface = "bold", hjust = 0) +
     scale_colour_gradient(low = "grey88", high = "grey15", name = name, breaks = breaks, limits = c(0, NA)) +
     scale_shape_manual(values = c("Monitoring site" = 21), name = NULL) +
     guides(colour = guide_colourbar(order = 2, barheight = unit(45, "pt"), barwidth = unit(5, "pt"), title.position = "top"),
