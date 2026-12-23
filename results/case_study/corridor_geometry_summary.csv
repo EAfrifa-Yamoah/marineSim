@@ -1,0 +1,18 @@
+"quantity","value"
+"sites",61
+"site depth, minimum (m)",1.2
+"site depth, median (m)",4.2
+"site depth, maximum (m)",18
+"site distance to land, median (km)",0.97
+"site distance to land, maximum (km)",8.66
+"Spearman, site depth and distance to land",0.61
+"corridor cells",2127
+"cell distance to land, median (km)",10.64
+"cell distance to land, maximum (km)",41.56
+"cells farther from land than any site (%)",59.14
+"cell distance to nearest site, median (km)",21.68
+"cells more than 30 km from the nearest site (%)",38.36
+"site-interpolated depth over the corridor, shallowest (m)",1.65
+"site-interpolated depth over the corridor, deepest (m)",16.73
+"site-interpolated depth, cells farther from land than any site, mean (m)",7.91
+"Spearman, site-interpolated depth and distance to land (cells)",0.26

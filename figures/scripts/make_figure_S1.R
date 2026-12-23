@@ -8,7 +8,7 @@ boxes <- rbind(
   data.frame(x = 29, y = 55, w = 21.5, h = 15, title = "Distance fields (E)", sub = "distance to K anchors", fc = "#d6e6f4", ec = C[["E"]]),
   data.frame(x = 53, y = 55, w = 21.5, h = 15, title = "Spatial lags (L)", sub = "means at three radii", fc = "#d9f0e8", ec = C[["L"]]),
   data.frame(x = 77, y = 55, w = 21.5, h = 15, title = "Temporal features (T)", sub = "previous step + site history", fc = "#fbe4d7", ec = C[["T"]]),
-  data.frame(x = 22, y = 31, w = 56, h = 14, title = "Random forest ensemble", sub = "150 trees; any coalition S of the four blocks", fc = "#f4f4f4", ec = "grey35"),
+  data.frame(x = 22, y = 31, w = 56, h = 14, title = "Random forest ensemble", sub = "150 trees; any subset S of the four blocks", fc = "#f4f4f4", ec = "grey35"),
   data.frame(x = 2, y = 8, w = 30, h = 12, title = "Prediction surface", sub = "occurrence or abundance", fc = "#f4f4f4", ec = "grey35"),
   data.frame(x = 35, y = 8, w = 30, h = 12, title = "Shapley decomposition", sub = "over {C, E, L, T} + algorithmic term", fc = "#f4f4f4", ec = "grey35"),
   data.frame(x = 68, y = 8, w = 30, h = 12, title = "Area of applicability", sub = "flags extrapolation in space and time", fc = "#f4f4f4", ec = "grey35"))
@@ -22,6 +22,6 @@ figS1 <- ggplot() + coord_cartesian(xlim = c(0, 100), ylim = c(0, 100), expand =
   geom_segment(data = arrows, aes(x = x, y = y, xend = xend, yend = yend), colour = "grey30", linewidth = 0.4,
                arrow = arrow(length = unit(5, "pt"), type = "closed")) +
   annotate("text", x = 50, y = 29.2, label = "RF = covariates only     Spatial RF = {C}     stRF = {C, E, L, T}", size = 2.8, colour = "grey25", vjust = 1) +
-  annotate("text", x = 50, y = 2.5, label = "Controls: single timestep placebo (T constant)  ·  same timestep neighbour (NN0) for the temporal block", size = 2.6, colour = "grey35") +
+  annotate("text", x = 50, y = 2.5, label = "Controls: single-timestep control (T constant)  ·  same-timestep neighbour (NN0) for the temporal block", size = 2.6, colour = "grey35") +
   theme_void() + theme(plot.background = element_rect(fill = "white", colour = NA))
 save_png(figS1, "si/FigureS1.png", 9.2, 7.0)

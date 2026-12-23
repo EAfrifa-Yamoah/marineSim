@@ -1,0 +1,6 @@
+"region","site_years","observed","predicted_measured_depth","predicted_ausbathytopo_depth","predicted_etopo_depth","change_ausbathytopo","change_etopo","measured_minus_observed","park_years","observed_park_mean","reconstruction_supported_cells","supported_cells"
+"CSMC",274,25.5,25.3,23.7,19,-1.6,-6.3,-0.2,21,26,22.5,23
+"JBMP",117,29.6,29.6,34.6,34.4,5,4.7,0,15,30.9,29.7,70
+"MMP",45,13.4,13.6,13.6,15.2,0,1.6,0.2,7,12.9,15.8,18
+"NCMP",137,36.6,36.6,36.2,37.3,-0.4,0.7,-0.1,11,39.6,28.3,44
+"SIMP",175,25.5,25.4,25.2,19.1,-0.2,-6.3,0,21,27,23.9,12

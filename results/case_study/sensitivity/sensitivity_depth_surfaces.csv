@@ -1,0 +1,23 @@
+"against","quantity","value"
+"etopo_depth","Spearman correlation of predicted density",0.93
+"etopo_depth","mean absolute difference in predicted density (shoots per 0.04 m2)",0.63
+"etopo_depth","Spearman correlation of depth",0.97
+"etopo_depth","mean absolute difference in depth (m)",2.38
+"etopo_depth","cells inside the area of applicability under both depth surfaces (%)",14.57
+"etopo_depth","cells outside under the main run but inside under the other surface (%)",4
+"etopo_depth","cells outside under both (%)",78.28
+"etopo_depth","cells inside under the main run but outside under the other surface (%)",3.15
+"etopo_depth","cells classed alike (%)",92.85
+"etopo_depth","depth over the corridor under the other surface, shallowest (m)",0
+"etopo_depth","depth over the corridor under the other surface, deepest (m)",56.6
+"idw_depth","Spearman correlation of predicted density",0.44
+"idw_depth","mean absolute difference in predicted density (shoots per 0.04 m2)",3.54
+"idw_depth","Spearman correlation of depth",-0.01
+"idw_depth","mean absolute difference in depth (m)",19.95
+"idw_depth","cells inside the area of applicability under both depth surfaces (%)",17.54
+"idw_depth","cells outside under the main run but inside under the other surface (%)",69.16
+"idw_depth","cells outside under both (%)",13.12
+"idw_depth","cells inside under the main run but outside under the other surface (%)",0.19
+"idw_depth","cells classed alike (%)",30.65
+"idw_depth","depth over the corridor under the other surface, shallowest (m)",1.65
+"idw_depth","depth over the corridor under the other surface, deepest (m)",16.73

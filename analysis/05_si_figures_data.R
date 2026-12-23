@@ -2,8 +2,8 @@
 # 05_si_figures_data.R — data behind the simulation SI figures and tables
 # =============================================================================
 #   Figure S2: six occurrence probability worlds + sampling designs + n gradient
-#   Figure S3 / Table S1: hyperparameter sensitivity (3 x 3 grid, RF family)
-#   Figure S4 / Table S5: probabilistic calibration (reliability + Brier), incl. GAM
+#   Figure S4 / Table S4: hyperparameter sensitivity (3 x 3 grid, RF family)
+#   Figure S5 / Table S8: probabilistic calibration (reliability + Brier), incl. GAM
 # Writes CSVs to results/si/; the figures are drawn from these files by
 # figures/scripts/plot_si_figs.py. Usage: Rscript 05_si_figures_data.R (~30 min)
 # =============================================================================
@@ -50,7 +50,7 @@ fit_auc <- function(ds, subset, mtry_rule, mns, seed) {
 }
 METHODS <- list("Standard RF" = character(0), "Spatial RF" = "COORD", "stRF" = BLOCKS)
 
-# ---------------------------------------------------------------- Figure S3 / Table S1
+# ---------------------------------------------------------------- Figure S4 / Table S4
 tun <- list()
 for (wg in worlds6) {
   w <- make_world(wg$stat, wg$range_km, n_time = 5, seed = wg$seed)
@@ -72,7 +72,7 @@ tab <- do.call(rbind, lapply(names(METHODS), function(m) {
 }))
 write.csv(tab, file.path(OUT_SI, "tableS1_tuning.csv"), row.names = FALSE); print(tab, digits = 3)
 
-# ---------------------------------------------------------------- Figure S4 / Table S5
+# ---------------------------------------------------------------- Figure S5 / Table S8
 cal <- list()
 for (wg in worlds6) {
   w <- make_world(wg$stat, wg$range_km, n_time = 5, seed = wg$seed)

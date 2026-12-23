@@ -23,3 +23,13 @@ data/raw/
 marineSim/inst/doc/
 marineSim/doc/
 marineSim/Meta/
+
+# The corridor sensitivity runs (make sensitivity) rewrite the site-based outputs, which are identical to those of the
+# main run in results/case_study/; only their corridor outputs are archived.
+results/case_study/sensitivity/*/agg.csv
+results/case_study/sensitivity/*/cv_regimes.csv
+results/case_study/sensitivity/*/dropcol.csv
+results/case_study/sensitivity/*/importance.csv
+results/case_study/sensitivity/*/intervals.csv
+results/case_study/sensitivity/*/rolling_origin.csv
+results/case_study/sensitivity/*/traj.csv

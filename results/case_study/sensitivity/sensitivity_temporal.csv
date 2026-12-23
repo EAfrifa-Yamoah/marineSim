@@ -1,0 +1,6 @@
+"run","cell_years","pct_outside","pct_outside_park_latitudes","pct_outside_gaps","pct_outside_sampled_depths","pct_outside_sampled_depths_park_latitudes","pct_outside_sampled_depths_gaps","pct_outside_deeper","pct_outside_2003_2019","pct_outside_2020_2022","pct_outside_2023_2024","cells_inside_every_year","cells_inside_some_years","cells_outside_every_year"
+"main",46794,88.2,74.8,95.6,57.6,22.3,82.2,99.6,87.8,90,88.5,197,75,1855
+"etopo_depth",46794,87.4,75.1,94.2,58.6,31.9,78.3,99.7,87,89.8,87.7,193,102,1832
+"idw_depth",46794,40.3,22.2,50.2,40.3,22.2,50.2,NA,39.2,45.9,40.9,1059,298,770
+"nearshore_land",19118,72,49.7,88.2,57.9,22.3,82.4,98.7,71.1,76.3,72.7,191,73,605
+"sampled_depth",12694,57.6,22.3,82.2,57.6,22.3,82.2,NA,56.3,64.1,58.8,192,73,312

@@ -1,0 +1,6 @@
+"run","cells","depth_min_m","depth_median_m","depth_max_m","pct_deeper_than_deepest_site","pct_outside_aoa","DI_threshold","pred_min","pred_max","mean_pred_inside","mean_pred_outside","band_width_inside","band_width_outside","temporal_pct_outside","temporal_DI_threshold"
+"main",2127,0,29.8,63.7,72.9,82.3,2.3,10.7,59.7,21.5,18,20.2,18,88.2,2.445
+"etopo_depth",2127,0,27.7,56.6,70.2,81.4,2.3,10.6,59.6,23.2,18,20.9,17.8,87.4,2.445
+"idw_depth",2127,1.6,5.6,16.7,0,13.3,2.3,10.8,49.8,21.9,20.3,20.2,19.5,40.3,2.445
+"nearshore_land",869,0,14,63.7,34.5,57.7,2.3,10.7,59.7,21.5,17.9,19.9,17.1,72,2.445
+"sampled_depth",577,0,10.9,17.9,0,36.2,2.3,10.7,59.7,21.4,18.9,19.9,18,57.6,2.445

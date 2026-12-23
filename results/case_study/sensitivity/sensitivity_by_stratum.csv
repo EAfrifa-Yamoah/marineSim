@@ -1,0 +1,25 @@
+"run","stratified_by","stratum","cells","pct_of_corridor","pct_outside_aoa","mean_pred"
+"main","depth","0 to 18 m (sampled range)",577,27.1,36.2,20.5
+"main","depth","18 to 30 m",497,23.4,98.2,18.5
+"main","depth","30 to 50 m",1012,47.6,100,17.7
+"main","depth","deeper than 50 m",41,1.9,100,17.5
+"main","land","within 8.7 km of land (range of the sites)",869,40.9,57.7,19.4
+"main","land","8.7 to 20 km",913,42.9,99,17.7
+"main","land","beyond 20 km",345,16.2,100,19
+"main","site","within 10 km of a site",465,21.9,50.3,20.3
+"main","site","10 to 30 km",846,39.8,88.8,18.1
+"main","site","beyond 30 km",816,38.4,93.8,18.2
+"main","zone","park latitudes",756,35.5,72.1,18.8
+"main","zone","unmonitored gaps",1371,64.5,87.9,18.5
+"idw_depth","depth","0 to 18 m (sampled range)",2127,100,13.3,21.7
+"idw_depth","depth","18 to 30 m",0,0,NA,NA
+"idw_depth","depth","30 to 50 m",0,0,NA,NA
+"idw_depth","depth","deeper than 50 m",0,0,NA,NA
+"idw_depth","land","within 8.7 km of land (range of the sites)",869,40.9,9.4,22.2
+"idw_depth","land","8.7 to 20 km",913,42.9,14.9,21.2
+"idw_depth","land","beyond 20 km",345,16.2,18.8,21.6
+"idw_depth","site","within 10 km of a site",465,21.9,0.4,22.9
+"idw_depth","site","10 to 30 km",846,39.8,2.6,22.1
+"idw_depth","site","beyond 30 km",816,38.4,31.7,20.6
+"idw_depth","zone","park latitudes",756,35.5,2.1,22.9
+"idw_depth","zone","unmonitored gaps",1371,64.5,19.5,21
