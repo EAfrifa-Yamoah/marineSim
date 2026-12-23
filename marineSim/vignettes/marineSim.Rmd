@@ -242,7 +242,7 @@ The blocks are stored as two parallel lists, `btr` for the training sites and
 | `EDF` | up to `N_ANCHORS` | distance to k-means anchors of the training sites |
 | `LAG` | `length(RADII_KM)` | mean training response within 25, 75 and 150 km |
 | `TEMP` | 2 | previous timestep response and site history mean, read at the nearest training site |
-| `NN0` | 1 | same timestep response of the nearest training site (a control, not part of stRF) |
+| `NN0` | 1 | same-timestep response of the nearest training site (a control, not part of stRF) |
 
 Every block is a function of the training sites and the training responses
 only. The test responses `y_te` are never an argument to any block builder.
@@ -462,7 +462,7 @@ The same table can be computed by timestep span. At `n_time = 1` the temporal
 block is constant, so its Shapley value estimates the noise floor of the
 decomposition. The two "added last" quantities ask a different question: how
 much does the temporal block add once all spatial blocks are present, and does
-that increment survive when the same timestep nearest neighbour response
+that increment survive when the same-timestep nearest neighbour response
 (`NN0`) is also available? The second one separates genuine temporal information
 from information that a spatial neighbour would have supplied anyway.
 
