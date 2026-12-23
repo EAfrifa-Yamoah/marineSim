@@ -175,10 +175,12 @@ Acknowledgements, and remove the `EAfrifa-Yamoah` placeholder from `README.md`,
 `CITATION.cff`, `.zenodo.json` and `marineSim/DESCRIPTION`.
 
 Suggested Data Availability Statement, assuming the seagrass data cannot be redistributed
-(adjust if step 0.1 goes the other way):
+(adjust if step 0.1 goes the other way). Replace `[version DOI]` with the version DOI that
+Zenodo mints for this release (step 2.4); 10.5281/zenodo.23103920 is the version DOI of
+v1.0.0 and must not be cited for a later release:
 
 > All code required to reproduce the simulation study, the case study analyses and every
-> figure and table is archived on Zenodo (doi:10.5281/zenodo.23103920) and developed at
+> figure and table is archived on Zenodo (doi:[version DOI]) and developed at
 > https://github.com/EAfrifa-Yamoah/marineSim. The simulation study is fully synthetic and
 > regenerates from the seeds recorded in the archive. The *Posidonia sinuosa* monitoring
 > data underpinning the case study are held by [custodian] and are available on request
