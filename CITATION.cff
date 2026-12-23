@@ -13,7 +13,9 @@ version: 2.3.0
 date-released: 2026-12-23
 license: MIT
 repository-code: "https://github.com/EAfrifa-Yamoah/marineSim"
-doi: 10.5281/zenodo.23103920
+# Concept DOI, which resolves to the latest archived version. Zenodo mints the version DOI
+# of 2.3.0 when the release is archived; 10.5281/zenodo.23103920 is the version DOI of 1.0.0.
+doi: 10.5281/zenodo.23103919
 
 authors:
   - family-names: Afrifa-Yamoah
