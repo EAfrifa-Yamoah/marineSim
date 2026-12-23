@@ -45,7 +45,7 @@ lag_b <- spatial_lags(d1$btr$COORD, y_pert, d1$bte$COORD, FALSE)
 ok(any(lag_a != lag_b), "non vacuity: perturbing a training response moves test lag features")
 ok(!("y_te" %in% names(formals(spatial_lags))) && !("y_te" %in% names(formals(nearest_train))), "block builders take no held out response argument")
 
-cat("\n== 6. Placebo: at T = 1 the temporal block is constant ==\n")
+cat("\n== 6. Control: at T = 1 the temporal block is constant ==\n")
 d0 <- build_dataset(w, 100, 1, "random", seed = 9)
 ok(all(d0$btr$TEMP == d0$btr$TEMP[1, 1]) && all(d0$bte$TEMP == d0$btr$TEMP[1, 1]), "TEMP features constant at T = 1 (carry no information)")
 
