@@ -42,8 +42,8 @@ Repeat it on your own machine before pushing, because a reviewer will run it:
 
 ```bash
 R CMD build marineSim
-_R_CHECK_FORCE_SUGGESTS_=false R CMD check --no-manual marineSim_2.0.0.tar.gz
-R CMD INSTALL marineSim_2.0.0.tar.gz
+_R_CHECK_FORCE_SUGGESTS_=false R CMD check --no-manual marineSim_2.3.0.tar.gz
+R CMD INSTALL marineSim_2.3.0.tar.gz
 cd analysis && Rscript 00_verify_engine.R      # every line PASS
 ```
 
@@ -53,9 +53,9 @@ cd analysis && Rscript 00_verify_engine.R      # every line PASS
 commit:
 
 ```bash
-git ls-files figures/ | wc -l     # expect 25 (16 png + 8 R scripts + figstyle.R)
-git ls-files results/ | wc -l     # expect 35
-git ls-files data/                # expect data/coast_wa.json only
+git ls-files figures/ | wc -l     # expect 31 (19 png + 11 R scripts + figstyle.R)
+git ls-files results/ | wc -l     # expect 98
+git ls-files data/                # expect data/coast_wa.json and the four files in data/bathymetry/
 ```
 
 ### 0.4 Fill in the placeholders
@@ -84,8 +84,8 @@ this repository already has them.
 
 ### 1.2 Push
 
-The repository already carries its git history and the earlier tags v2.0.0 and
-v2.0.1 (the July revision); the current release is v2.0.0 (v1.0.0 is archived on Zenodo as 10.5281/zenodo.23103920). From the repository root:
+The repository already carries its git history and the earlier tags v1.0.0, v2.0.0 and
+v2.1.0; the current release is v2.3.0 (v1.0.0 is archived on Zenodo as 10.5281/zenodo.23103920). From the repository root:
 
 ```bash
 git remote add origin https://github.com/EAfrifa-Yamoah/marineSim.git
@@ -129,8 +129,8 @@ repositories.
 
 Back on GitHub: **Releases** → **Create a new release**.
 
-- **Tag**: `v2.0.0` (already created locally and pushed in 1.2; it matches `Version:` in `marineSim/DESCRIPTION`)
-- **Title**: `marineSim v2.0.0 — stRF for marine SDM under data limitation (corrected sampling designs)`
+- **Tag**: `v2.3.0` (create it on the `main` commit being released; it matches `Version:` in `marineSim/DESCRIPTION`)
+- **Title**: `marineSim v2.3.0 — stRF for marine SDM under data limitation (corridor depth from AusBathyTopo 250 m)`
 - **Description**: one paragraph on what the release contains, and note that it
   accompanies the MEE submission.
 - **Publish release.**
@@ -198,9 +198,9 @@ Add the badge to the top of `README.md` (concept DOI, so it tracks the latest ve
 Reviewers will ask for changes, and the code will change with them.
 
 1. Commit and push to `main` as usual.
-2. Bump `Version:` in `marineSim/DESCRIPTION` (e.g. `3.0.1`), `version:` in
+2. Bump `Version:` in `marineSim/DESCRIPTION` (e.g. `2.3.1`), `version:` in
    `CITATION.cff` and `.zenodo.json`, and add an entry to `NEWS.md`.
-3. Cut a new GitHub release (`v3.0.1`).
+3. Cut a new GitHub release (`v2.3.1`).
 4. Zenodo automatically archives it as a **new version** of the same record.
 
 The concept DOI is unchanged. A **new version DOI** is minted, and that is the one the
