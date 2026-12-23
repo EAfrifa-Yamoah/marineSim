@@ -54,7 +54,7 @@ site$region <- factor(site$region, levels = REG)
 lab7 <- aggregate(cbind(longitude, latitude) ~ region, site, mean)
 p7a <- ggplot() + base_map() +
   geom_point(data = site, aes(longitude, latitude, size = dens, fill = region), shape = 21, stroke = 0.3) +
-  geom_text(data = lab7, aes(pmax(lon0 + 0.03, longitude - 0.42), latitude, label = region), size = 2.6, fontface = "bold", hjust = 0) +
+  geom_text(data = lab7, aes(pmax(lon0 + 0.03, longitude - 0.42), latitude, label = region), size = 2.4, fontface = "bold", hjust = 0) +
   scale_fill_manual(values = REG_COL, guide = "none") + scale_size_area(max_size = 3.2, guide = "none")
 vlo <- floor(min(site$dens, grid$pred)); vhi <- ceiling(max(quantile(site$dens, 0.98), max(grid$pred)))
 # isobaths: contours of the bathymetry grid itself (averaged to about 1 km so that the lines are legible at this scale),

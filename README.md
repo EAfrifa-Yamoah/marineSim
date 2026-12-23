@@ -179,7 +179,8 @@ Rscript make_figure_S11.R         # corridor depth and applicability under the t
 `make figures` runs them all. Each script reads only `results/` (and `data/coast_wa.json` for the maps) and
 writes 300 dpi PNG files to `figures/main/` and `figures/si/`. The committed PNG
 files were produced by these scripts with ggplot2 3.4.4, patchwork 1.2.0 and ragg
-1.2.7; another ggplot2 version may differ in minor layout details.
+1.2.7; another ggplot2 version may differ in minor layout details. All figure text is
+set in DejaVu Sans, which must be installed for the figures to be reproduced exactly.
 
 ## Verification performed before release
 

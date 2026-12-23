@@ -24,8 +24,14 @@ REG   <- c("JBMP", "MMP", "CSMC", "SIMP", "NCMP")
 REG_L <- c(JBMP = "Jurien Bay", MMP = "Marmion", CSMC = "Cockburn Sound", SIMP = "Shoalwater", NCMP = "Ngari Capes")
 REG_COL <- c(JBMP = "#0072B2", MMP = "#E69F00", CSMC = "#009E73", SIMP = "#CC79A7", NCMP = "#5D3A9B")
 
+# One typeface for all text. Text drawn inside the panels (geom_text, geom_label, annotate and the panel tags) does not
+# inherit the theme family, so it is set here as well; otherwise those labels fall back to the default sans-serif
+# font of the machine and the figures differ between machines.
+FONT <- "DejaVu Sans"
+update_geom_defaults("text", list(family = FONT)); update_geom_defaults("label", list(family = FONT))
+
 theme_ms <- function(base_size = 9) {
-  theme_classic(base_size = base_size, base_family = "DejaVu Sans") +
+  theme_classic(base_size = base_size, base_family = FONT) +
     theme(axis.line = element_line(linewidth = 0.4), axis.ticks = element_line(linewidth = 0.4),
           axis.text = element_text(colour = "black", size = base_size - 1),
           legend.position = "bottom", legend.title = element_blank(), legend.key = element_blank(),
@@ -39,7 +45,7 @@ theme_set(theme_ms())
 # an in-panel tag at the top left, as in the article's figures
 tag_in <- function(lab, x = 0.02, y = 0.97, hjust = 0, size = 3.4)
   annotation_custom(grid::textGrob(lab, x = unit(x, "npc"), y = unit(y, "npc"), hjust = hjust, vjust = 1,
-                                   gp = gpar(fontface = "bold", fontsize = size * .pt / 1.2)))
+                                   gp = gpar(fontface = "bold", fontsize = size * .pt / 1.2, fontfamily = FONT)))
 save_png <- function(p, name, width, height, dpi = 300) {
   out <- file.path(FIGDIR, name); dir.create(dirname(out), showWarnings = FALSE, recursive = TRUE)
   ggsave(out, p, width = width, height = height, dpi = dpi, units = "in", bg = "white",

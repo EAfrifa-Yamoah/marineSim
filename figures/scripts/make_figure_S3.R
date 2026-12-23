@@ -30,7 +30,7 @@ pf <- ggplot(ex, aes(x_km, y_km, fill = beta_depth)) + geom_raster() + coord_equ
   scale_fill_viridis_c(option = "cividis", name = "Depth coefficient", breaks = c(-0.9, -0.6, -0.3),
                        guide = guide_colourbar(title.position = "left", title.vjust = 0.9, barwidth = unit(48, "pt"), barheight = unit(7, "pt"))) +
   scale_x_continuous(breaks = c(0, 200, 400)) + scale_y_continuous(breaks = c(0, 200, 400)) +
-  labs(x = "km", y = "km") + tag_in("(f) depth coefficient, one realisation", x = 0.03, y = 0.98, size = 2.9) +
+  labs(x = "km", y = "km") + tag_in("(f) depth coefficient,\none realisation", x = 0.03, y = 0.98, size = 2.9) +
   theme(legend.title = element_text(size = 7.5))
 fig <- wrap_plots(ps[[1]], ps[[2]], ps[[3]], ps[[4]], ps[[5]], pf, ncol = 3, guides = "collect") & theme(legend.position = "bottom", legend.box = "horizontal")
 save_png(fig, file.path("si", "FigureS3.png"), width = 7.6, height = 5.5, dpi = 400)
