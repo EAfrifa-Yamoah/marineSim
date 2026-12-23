@@ -27,7 +27,7 @@ stRF is an ordinary random forest fitted on an augmented feature map
 
 The benchmark attributes the gain of stRF over a covariate only GLM to algorithmic
 flexibility (RF on covariates minus GLM) and to each block by an exact Shapley
-decomposition over the 16 coalitions of {C, E, L, T}, with a placebo (T = 1), a
+decomposition over the 16 coalitions of {C, E, L, T}, with a single-timestep control (T = 1), a
 same timestep nearest neighbour control (NN0) and a cluster bootstrap over
 independent field realisations. A standard RF is the empty coalition, a spatial RF
 is {C} and stRF is {C, E, L, T}.

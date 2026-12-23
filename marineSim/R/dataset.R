@@ -8,7 +8,7 @@
 #' spatial lags (LAG) and temporal features (TEMP: previous timestep response and
 #' site history mean, read at the nearest training site). A same timestep nearest
 #' neighbour response (NN0) is built as a control. When \code{n_time == 1} the
-#' temporal block is constant (the placebo condition).
+#' temporal block is constant (the single-timestep control).
 #'
 #' Returns \code{NULL} when the training or test response is degenerate.
 #'

@@ -59,7 +59,7 @@ test_that("block builders never see a held out response", {
   expect_false("y_te" %in% names(formals(nearest_train)))
 })
 
-test_that("temporal block is constant at T = 1 (placebo)", {
+test_that("temporal block is constant at T = 1 (single-timestep control)", {
   d0 <- build_dataset(w, 100, 1, "random", seed = 9)
   expect_true(all(d0$btr$TEMP == d0$btr$TEMP[1, 1]))
   expect_true(all(d0$bte$TEMP == d0$btr$TEMP[1, 1]))
