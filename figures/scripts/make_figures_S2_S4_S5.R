@@ -1,4 +1,4 @@
-# Figures S2, S3, S4 from results/si/ (worlds and designs; tuning sensitivity; calibration)
+# Figures S2, S4, S5 from results/si/ (worlds and designs; tuning sensitivity; calibration)
 source(file.path(dirname(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])), "figstyle.R"))
 G <- 50; CELL <- 8
 cell_xy <- function(cell) data.frame(x = ((cell - 1) %/% G + 0.5) * CELL, y = ((cell - 1) %% G + 0.5) * CELL)
@@ -29,23 +29,23 @@ p_des <- ggplot() + geom_raster(data = bg, aes(x, y, alpha = p), fill = "black")
 figS2 <- p_world / p_des + plot_layout(heights = c(2, 2))
 save_png(figS2, "si/FigureS2.png", 8.4, 10.8)
 
-# ------------------------------------------------------------------ Figure S3
+# ------------------------------------------------------------------ Figure S4
 t <- read.csv(res("si", "figS3_tuning.csv")); agg <- aggregate(auc ~ method + min_node_size + mtry_rule, t, mean)
 agg$mtry_rule <- factor(agg$mtry_rule, levels = c("sqrt", "half", "p8"), labels = c("√p", "0.5p", "0.8p"))
 agg <- agg[order(agg$min_node_size, agg$mtry_rule), ]
 agg$setting <- factor(paste0("node ", agg$min_node_size, "\nmtry ", agg$mtry_rule), levels = unique(paste0("node ", agg$min_node_size, "\nmtry ", agg$mtry_rule)))
 agg$method <- factor(agg$method, levels = c("Standard RF", "Spatial RF", "stRF"))
 agg$xi <- as.integer(agg$setting)
-figS3 <- ggplot(agg, aes(xi, auc, colour = method, group = method)) +
+figS4 <- ggplot(agg, aes(xi, auc, colour = method, group = method)) +
   scale_x_continuous(breaks = seq_along(levels(agg$setting)), labels = levels(agg$setting)) +
   geom_vline(xintercept = 1, colour = "grey60", linewidth = 0.4, linetype = "22") +
   annotate("text", x = 1.15, y = max(agg$auc) + 0.004, label = "default", size = 2.5, colour = "grey40", hjust = 0) +
   geom_line(linewidth = 0.7) + geom_point(size = 2) + scale_colour_manual(values = METHOD_COL) +
   labs(x = "Hyperparameter setting (minimum node size, features per split)", y = "Mean test AUC", colour = NULL) +
   theme(axis.text.x = element_text(size = 7))
-save_png(figS3, "si/FigureS3.png", 7.2, 4.0)
+save_png(figS4, "si/FigureS4.png", 7.2, 4.0)
 
-# ------------------------------------------------------------------ Figure S4
+# ------------------------------------------------------------------ Figure S5
 cal <- read.csv(res("si", "figS4_calibration.csv")); cal$bin <- pmin(pmax(floor(cal$p_hat * 10), 0), 9)
 rel <- aggregate(cbind(p_hat, y, n = 1) ~ method + bin, cal, sum); rel$p_hat <- rel$p_hat / rel$n; rel$y <- rel$y / rel$n; rel <- rel[rel$n >= 30, ]
 rel$method <- factor(rel$method, levels = names(METHOD_COL))
@@ -56,6 +56,6 @@ tab5 <- read.csv(res("si", "tableS5_brier.csv")); tab5$method <- factor(tab5$met
 pb <- ggplot(tab5, aes(brier, method, fill = method)) + geom_col(colour = "black", linewidth = 0.3, width = 0.7) +
   geom_errorbarh(aes(xmin = brier - sd, xmax = brier + sd), height = 0.25, linewidth = 0.4) +
   scale_fill_manual(values = METHOD_COL, guide = "none") + labs(x = "Brier score (lower is better)", y = NULL)
-figS4 <- (pa + pb) + plot_layout(widths = c(1, 1.1), guides = "collect") +
+figS5 <- (pa + pb) + plot_layout(widths = c(1, 1.1), guides = "collect") +
   plot_annotation(tag_levels = "a", tag_prefix = "(", tag_suffix = ")") & theme(legend.position = "bottom")
-save_png(figS4, "si/FigureS4.png", 8.6, 4.2)
+save_png(figS5, "si/FigureS5.png", 8.6, 4.2)

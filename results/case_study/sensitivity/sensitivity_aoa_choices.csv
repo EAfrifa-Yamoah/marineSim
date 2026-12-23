@@ -1,0 +1,15 @@
+"weights","threshold","depth_shift_m","pct_outside","pct_outside_within_sampled_depths","pct_outside_beyond_sampled_depths"
+"permutation","95th percentile",0,82.3,36.2,99.4
+"permutation","outlier-removed maximum",0,79,24.8,99.2
+"permutation","maximum",0,77.2,18.4,99.1
+"impurity","95th percentile",0,77.1,18.4,98.9
+"impurity","outlier-removed maximum",0,79,25,99.1
+"impurity","maximum",0,75,11.8,98.5
+"equal","95th percentile",0,77.9,24.1,97.9
+"equal","outlier-removed maximum",0,71.5,6.4,95.7
+"equal","maximum",0,71.5,6.4,95.7
+"permutation, depth removed","95th percentile",0,39.1,28.4,43
+"permutation, depth removed","outlier-removed maximum",0,32.7,23.2,36.2
+"permutation, depth removed","maximum",0,32.7,23.2,36.2
+"permutation","95th percentile",3.1,78.8,33.3,99.5
+"permutation","95th percentile",6.3,75.4,34.3,98.5

@@ -1,0 +1,90 @@
+# =============================================================================
+# 08e_manuscript_values.R — ledger of the corridor figures quoted in the article and Supplement S7
+# =============================================================================
+# Recomputes, from the archived case study outputs alone, every corridor number quoted in the abstract, Sections 4,
+# 5.6, 5.7 and 6.4 of the article and in Appendix S7 (text and Tables S12 to S14), and writes them to
+# results/case_study/manuscript_values.csv with the file each one is computed from. Run it after 08_case_study.R,
+# 08b, 08c and 08d; compare the file with the article before any of these numbers is changed by hand.
+# Usage: Rscript 08e_manuscript_values.R   (seconds; no data needed)
+# =============================================================================
+suppressPackageStartupMessages(library(jsonlite))
+R <- Sys.getenv("CASE_OUT", "../results/case_study"); S <- file.path(R, "sensitivity")
+g <- read.csv(file.path(R, "corridor.csv")); g$inside <- as.logical(g$inside); s <- read.csv(file.path(R, "sites.csv")); m <- fromJSON(file.path(R, "meta.json"))
+geo <- read.csv(file.path(R, "corridor_geometry_summary.csv")); gq <- function(q) geo$value[geo$quantity == q]
+hd <- read.csv(file.path(S, "sensitivity_headline.csv")); st <- read.csv(file.path(S, "sensitivity_by_stratum.csv")); cmp <- read.csv(file.path(S, "sensitivity_depth_surfaces.csv"))
+tp <- read.csv(file.path(S, "sensitivity_temporal.csv")); ao <- read.csv(file.path(S, "sensitivity_aoa_choices.csv")); pk <- read.csv(file.path(S, "sensitivity_depth_by_park.csv"))
+out <- !g$inside; deep <- max(abs(s$depth)); dp <- g$depth < min(s$depth); imp <- unlist(m$corridor$aoa_importance); imp <- pmax(imp, 0) / sum(pmax(imp, 0))
+H <- function(run, col) hd[[col]][hd$run == run]; T_ <- function(run, col) tp[[col]][tp$run == run]
+B <- function(run, by, pattern) { r <- st[st$run == run & st$stratified_by == by & grepl(pattern, st$stratum, fixed = TRUE), ]; stopifnot(nrow(r) == 1); r }
+rows <- list(); add <- function(quantity, value, source) rows[[length(rows) + 1]] <<- data.frame(quantity = quantity, value = value, source = source)
+add("corridor cells", nrow(g), "corridor.csv")
+add("cells outside the area of applicability (%)", 100 * mean(out), "corridor.csv")
+add("cells inside the area of applicability (%)", 100 * mean(!out), "corridor.csv")
+add("cells inside the area of applicability (count)", sum(!out), "corridor.csv")
+add("deepest monitoring site (m)", deep, "sites.csv")
+add("shallowest monitoring site (m)", min(abs(s$depth)), "sites.csv")
+add("corridor depth, deepest cell (m)", max(abs(g$depth)), "corridor.csv")
+add("corridor depth, median (m)", median(abs(g$depth)), "corridor.csv")
+add("cells deeper than the deepest site (%)", 100 * mean(dp), "corridor.csv")
+add("cells deeper than the deepest site (count)", sum(dp), "corridor.csv")
+add("cells within the sampled depth range (count)", sum(!dp), "corridor.csv")
+add("outside, among cells deeper than the deepest site (%)", 100 * mean(out[dp]), "corridor.csv")
+add("outside, among cells within the sampled depth range (%)", 100 * mean(out[!dp]), "corridor.csv")
+add("inside cells that lie within the sampled depth range (count)", sum(!out & !dp), "corridor.csv")
+add("inside cells: median distance to the nearest site (km)", median(g$d_site_km[!out]), "corridor.csv")
+add("predicted density, minimum", min(g$pred), "corridor.csv"); add("predicted density, maximum", max(g$pred), "corridor.csv")
+add("observed site mean density, minimum", min(s$dens), "sites.csv"); add("observed site mean density, maximum", max(s$dens), "sites.csv")
+add("mean predicted density, cells inside", mean(g$pred[!out]), "corridor.csv"); add("mean predicted density, cells outside", mean(g$pred[out]), "corridor.csv")
+add("predicted density where deeper than the deepest site, minimum", min(g$pred[dp]), "corridor.csv")
+add("predicted density where deeper than the deepest site, maximum", max(g$pred[dp]), "corridor.csv")
+add("predicted density where deeper than the deepest site, mean", mean(g$pred[dp]), "corridor.csv")
+add("80% band width, cells inside", mean((g$hi - g$lo)[!out]), "corridor.csv"); add("80% band width, cells outside", mean((g$hi - g$lo)[out]), "corridor.csv")
+for (k in names(imp)) add(sprintf("importance share in the static index: %s", k), imp[[k]], "meta.json")
+for (i in seq_len(nrow(pk))) for (cn in c("insitu_depth_m", "ausbathytopo_depth_m", "etopo_depth_m")) add(sprintf("median depth at the sites, %s, %s", pk$region[i], cn), pk[[cn]][i], "sensitivity/sensitivity_depth_by_park.csv")
+da <- read.csv(file.path(S, "sensitivity_depth_agreement.csv")); for (i in seq_len(nrow(da))) for (cn in c("ausbathytopo", "etopo")) add(sprintf("depth agreement, %s: %s", cn, da$quantity[i]), da[[cn]][i], "sensitivity/sensitivity_depth_agreement.csv")
+gb <- g; gb$bin <- cut(gb$latitude, 80); bs <- tapply(gb$inside, gb$bin, mean); bl <- tapply(gb$latitude, gb$bin, mean)
+add("latitude bands (of 80) in which most cells are outside", sum(bs < 0.5), "corridor.csv"); add("latitude bands (of 80) with no supported cell", sum(bs == 0), "corridor.csv")
+add("unsupported stretch: northern limit (degrees S)", -max(bl[bs == 0]), "corridor.csv"); add("unsupported stretch: southern limit (degrees S)", -min(bl[bs == 0]), "corridor.csv")
+add("sites: distance to land, maximum (km)", gq("site distance to land, maximum (km)"), "corridor_geometry_summary.csv")
+add("sites: distance to land, median (km)", gq("site distance to land, median (km)"), "corridor_geometry_summary.csv")
+add("sites: Spearman of depth and distance to land", gq("Spearman, site depth and distance to land"), "corridor_geometry_summary.csv")
+add("cells: distance to land, maximum (km)", gq("cell distance to land, maximum (km)"), "corridor_geometry_summary.csv")
+add("cells farther from land than any site (%)", gq("cells farther from land than any site (%)"), "corridor_geometry_summary.csv")
+for (b in list(c("land", "within"), c("land", "to 20 km"), c("land", "beyond 20"), c("site", "within 10"), c("site", "10 to 30"), c("site", "beyond 30"), c("zone", "park"), c("zone", "gaps"),
+               c("depth", "sampled range"), c("depth", "to 30 m"), c("depth", "30 to 50"), c("depth", "deeper than 50")))
+  for (run in c("main", "idw_depth")) { r <- B(run, b[1], b[2]); add(sprintf("%s: %s: cells", run, r$stratum), r$cells, "sensitivity/sensitivity_by_stratum.csv"); add(sprintf("%s: %s: outside (%%)", run, r$stratum), r$pct_outside_aoa, "sensitivity/sensitivity_by_stratum.csv") }
+for (run in hd$run) for (col in setdiff(names(hd), "run")) add(sprintf("%s: %s", run, col), H(run, col), "sensitivity/sensitivity_headline.csv")
+for (run in tp$run) for (col in setdiff(names(tp), "run")) add(sprintf("%s: site-year index: %s", run, col), T_(run, col), "sensitivity/sensitivity_temporal.csv")
+for (i in seq_len(nrow(cmp))) add(sprintf("main against %s: %s", cmp$against[i], cmp$quantity[i]), cmp$value[i], "sensitivity/sensitivity_depth_surfaces.csv")
+a0 <- ao[ao$depth_shift_m == 0 & ao$weights != "permutation, depth removed", ]
+add("flagged share across nine weight and threshold choices, minimum (%)", min(a0$pct_outside), "sensitivity/sensitivity_aoa_choices.csv")
+add("flagged share across nine weight and threshold choices, maximum (%)", max(a0$pct_outside), "sensitivity/sensitivity_aoa_choices.csv")
+for (i in seq_len(nrow(ao))) add(sprintf("flagged share: weights %s, threshold %s, depth shifted %.1f m (%%)", ao$weights[i], ao$threshold[i], ao$depth_shift_m[i]), ao$pct_outside[i], "sensitivity/sensitivity_aoa_choices.csv")
+add("site-year index: cell-years outside (%)", m$temporal_outside_pct, "meta.json")
+add("held-out regional trajectories: Spearman", m$oof_spearman, "meta.json"); add("held-out regional trajectories: bias", m$oof_bias, "meta.json")
+# yearly reconstruction (Figure 7, Section 5.7)
+tc <- read.csv(file.path(R, "temporal_cells.csv")); tr <- read.csv(file.path(R, "traj.csv")); a <- read.csv(file.path(R, "agg.csv")); ny <- length(unique(a$year[a$year >= min(tr$year)])); ny <- max(tc$years_inside)
+fx <- tc$years_inside == ny; add("yearly reconstruction: years", ny, "temporal_cells.csv"); add("cells inside the site-year area of applicability in every year", sum(fx), "temporal_cells.csv")
+add("cells inside in some years", sum(tc$years_inside > 0 & !fx), "temporal_cells.csv"); add("cells outside in every year", sum(tc$years_inside == 0), "temporal_cells.csv")
+add("cells inside in every year or in none (%)", 100 * mean(fx | tc$years_inside == 0), "temporal_cells.csv")
+add("trend of the reconstruction over cells inside in every year: median (shoots per decade)", median(tc$trend_per_decade[fx]), "temporal_cells.csv")
+add("trend of the reconstruction over cells inside in every year: share negative (%)", 100 * mean(tc$trend_per_decade[fx] < 0), "temporal_cells.csv")
+ot <- sapply(split(a, a$site_uid), function(d) if (length(unique(d$year)) >= 8) 10 * coef(lm(dens ~ year, d))[[2]] else NA); ot <- ot[!is.na(ot)]
+add("observed trend at sites with eight or more surveyed years: sites", length(ot), "agg.csv"); add("observed trend at sites with eight or more surveyed years: median (shoots per decade)", median(ot), "agg.csv")
+add("observed trend at sites with eight or more surveyed years: share negative (%)", 100 * mean(ot < 0), "agg.csv")
+tr$oa <- tr$obs - ave(tr$obs, tr$region); tr$pa <- tr$pred - ave(tr$pred, tr$region)
+add("park-years with a survey", nrow(tr), "traj.csv"); add("park-years without a survey", length(unique(tr$region)) * ny - nrow(tr), "traj.csv"); add("park-years in all", length(unique(tr$region)) * ny, "traj.csv")
+add("park-year differences from the park mean, observed against held-out prediction: Spearman", cor(tr$oa, tr$pa, method = "spearman"), "traj.csv")
+an <- read.csv(file.path(R, "hovmoller_anomaly.csv")); add("latitude bands (of 70) with a cell inside in every year", length(unique(an$band)), "hovmoller_anomaly.csv")
+add("band-year difference from the cell means: minimum", min(an$anomaly), "hovmoller_anomaly.csv"); add("band-year difference from the cell means: maximum", max(an$anomaly), "hovmoller_anomaly.csv")
+ym <- sapply(split(an, an$year), function(d) weighted.mean(d$anomaly, d$cells)); add("mean difference from the cell means, 2003 to 2010", mean(ym[names(ym) <= "2010"]), "hovmoller_anomaly.csv")
+add("mean difference from the cell means, 2017 to 2024", mean(ym[names(ym) >= "2017"]), "hovmoller_anomaly.csv")
+for (r in unique(s$region)) { sp <- range(s$latitude[s$region == r]) + c(-0.05, 0.05); d <- an[an$lat >= sp[1] & an$lat <= sp[2], ]
+  add(sprintf("mean difference from the cell means at the latitudes of %s, 2003 to 2010", r), weighted.mean(d$anomaly[d$year <= 2010], d$cells[d$year <= 2010]), "hovmoller_anomaly.csv")
+  add(sprintf("mean difference from the cell means at the latitudes of %s, 2017 to 2024", r), weighted.mean(d$anomaly[d$year >= 2017], d$cells[d$year >= 2017]), "hovmoller_anomaly.csv") }
+ds <- read.csv(file.path(S, "sensitivity_depth_swap.csv")); for (i in seq_len(nrow(ds))) for (cn in setdiff(names(ds), "region")) add(sprintf("depth swap and park reconstruction, %s: %s", ds$region[i], cn), ds[[cn]][i], "sensitivity/sensitivity_depth_swap.csv")
+add("largest absolute difference between observed and predicted park means at the sites with measured depth", max(abs(ds$measured_minus_observed)), "sensitivity/sensitivity_depth_swap.csv")
+add("park reconstruction, lowest park mean", min(ds$reconstruction_supported_cells), "sensitivity/sensitivity_depth_swap.csv"); add("park reconstruction, highest park mean", max(ds$reconstruction_supported_cells), "sensitivity/sensitivity_depth_swap.csv")
+add("observed park mean, lowest", min(ds$observed_park_mean), "sensitivity/sensitivity_depth_swap.csv"); add("observed park mean, highest", max(ds$observed_park_mean), "sensitivity/sensitivity_depth_swap.csv")
+led <- do.call(rbind, rows); led$value <- signif(led$value, 5); write.csv(led, file.path(R, "manuscript_values.csv"), row.names = FALSE)
+cat(sprintf("%d values written to %s\n", nrow(led), file.path(R, "manuscript_values.csv")))

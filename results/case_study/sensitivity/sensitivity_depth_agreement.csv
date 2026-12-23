@@ -1,0 +1,7 @@
+"quantity","ausbathytopo","etopo"
+"sites",61,61
+"Spearman, gridded and in-situ depth",0.578,0.059
+"mean difference, gridded minus in-situ depth (m, positive is deeper)",0.234,1.247
+"root mean squared difference (m)",3.14,6.297
+"median absolute difference (m)",0.922,3.28
+"sites whose nearest grid cell is land",1,19

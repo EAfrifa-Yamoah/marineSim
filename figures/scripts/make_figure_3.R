@@ -1,4 +1,4 @@
-# Figure 2: the temporal block resolved by timesteps, sample size and spatial coverage
+# Figure 3: the temporal block resolved by timesteps, sample size and spatial coverage
 #   (a) temporal Shapley contribution against T, one line per sample size n (results/expanded_T6_temporal_by_T_n.csv)
 #   (b) share of the total gain carried by the temporal block against n, one line per T >= 3 (same file)
 #   (c) temporal Shapley against the median distance from a held out cell to its nearest site, by design, at T = 5
@@ -21,7 +21,7 @@ pa <- ggplot(a, aes(n_time, value, colour = n, group = n)) + grid_y +
   geom_errorbar(aes(ymin = ci_lo, ymax = ci_hi), width = 0, linewidth = 0.45, position = pda, alpha = 0.9) +
   geom_line(linewidth = 0.6, position = pda) +
   geom_point(size = 2.1, position = pda, shape = 21, fill = "white", stroke = 1) +
-  annotate("text", x = 1.6, y = 0.0045, label = "placebo", size = 2.7, colour = "grey35", hjust = 0) +
+  annotate("text", x = 1.6, y = 0.0045, label = "control", size = 2.7, colour = "grey35", hjust = 0) +
   scale_colour_manual(values = RAMP, name = "n =") +
   scale_x_continuous(breaks = c(1, 3, 5, 10)) + scale_y_continuous(breaks = seq(0, 0.06, 0.01)) +
   labs(x = "Number of timesteps", y = ylab_shap) +
@@ -54,7 +54,7 @@ pc <- ggplot() + grid_y +
   scale_linetype_manual(values = c("11", "22", "solid")) + scale_shape_manual(values = c(24, 22, 21)) +
   labs(x = "Median nearest site distance (km)", y = ylab_shap, linetype = NULL, shape = NULL)
 
-fig2 <- (pa + pb + pc) + plot_annotation(tag_levels = "a", tag_prefix = "(", tag_suffix = ")") &
+fig3 <- (pa + pb + pc) + plot_annotation(tag_levels = "a", tag_prefix = "(", tag_suffix = ")") &
   theme(legend.position = "bottom", legend.title = element_text(size = 8), legend.text = element_text(size = 7.5),
         legend.key.width = unit(16, "pt"))
-save_png(fig2, "main/Figure2.png", 11.5, 4.4)
+save_png(fig3, "main/Figure3.png", 11.5, 4.4)

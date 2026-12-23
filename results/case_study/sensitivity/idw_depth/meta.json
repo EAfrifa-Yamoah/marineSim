@@ -1,0 +1,53 @@
+{
+  "n_siteyears": 748,
+  "n_sites": 61,
+  "n_coords": 61,
+  "corridor_cells": 2127,
+  "static_inside_pct": 86.694875411378,
+  "static_DI_thresh": 2.299564365913,
+  "temporal_DI_thresh": 2.445006260446,
+  "temporal_outside_pct": 40.265846048639,
+  "oof_spearman": 0.5632994816406,
+  "oof_bias": -0.6056939040414,
+  "corridor": {
+    "depth_source": "idw",
+    "domain": "corridor",
+    "cells": 2127,
+    "depth_min_m": -16.725508075322,
+    "depth_median_m": -5.609613172592,
+    "pct_deeper_than_deepest_site": 0,
+    "pct_outside_aoa": 13.305124588622,
+    "pct_outside_aoa_within_site_depths": 13.305124588622,
+    "pct_outside_aoa_beyond_site_depths": null,
+    "pct_outside_aoa_within_30km": 1.830663615561,
+    "pct_outside_aoa_beyond_30km": 31.740196078431,
+    "pred_min": 10.813718572631,
+    "pred_max": 49.759404754716,
+    "pred_min_inside": 10.813718572631,
+    "pred_max_inside": 49.759404754716,
+    "band_width_inside": 20.204257957864,
+    "band_width_outside": 19.4756302226,
+    "aoa_importance": {
+      "depth": 0.0668135625236,
+      "kd490": 0.005995479676938,
+      "htyperank": 0.002864662161452,
+      "meansummermIST": 0.009384947048423,
+      "maxsummermIST": 0.03156033019001,
+      "CVsummermIST": 0.01315140595889,
+      "longitude": 0.04535595257932,
+      "latitude": 0.03243898751651
+    },
+    "idw": {
+      "power": 2,
+      "k_static": 4,
+      "k_yearly": 6,
+      "variables": ["kd490", "meansummermIST", "maxsummermIST", "CVsummermIST"]
+    }
+  },
+  "depth_agreement": {},
+  "leakage": {
+    "no_leakage": true,
+    "non_vacuous": true
+  },
+  "runtime_min": 2.314561859767
+}

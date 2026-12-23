@@ -1,4 +1,4 @@
-# Figure 4: the five method core benchmark from results/core_five_methods.csv
+# Figure 1: the five method core benchmark from results/core_five_methods.csv
 source(file.path(dirname(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])), "figstyle.R"))
 c0 <- read.csv(res("core_five_methods.csv")); c0$field <- paste(c0$world_cfg, c0$realisation)
 M <- c(GLM = "GLM", GAM = "GAM", RF = "Standard RF", SRF = "Spatial RF", STRF = "stRF"); ns <- sort(unique(c0$n))
@@ -37,6 +37,6 @@ diff_panel <- function(dsg, ylab) {
 pb <- diff_panel("Clustered vs random", "Clustered minus random (\u0394AUC)") + scale_y_continuous(breaks = seq(-0.20, -0.05, 0.05))
 pc <- diff_panel("Stratified vs random", "Stratified minus random (\u0394AUC)")
 # layout: (a) across the top, (b) and (c) side by side below, one shared legend
-fig4 <- (pa / (pb + pc)) + plot_layout(heights = c(1.15, 1), guides = "collect") +
+fig1 <- (pa / (pb + pc)) + plot_layout(heights = c(1.15, 1), guides = "collect") +
   plot_annotation(tag_levels = "a", tag_prefix = "(", tag_suffix = ")") & theme(legend.position = "bottom")
-save_png(fig4, "main/Figure4.png", 9, 7.6)
+save_png(fig1, "main/Figure1.png", 9, 7.6)
