@@ -6,7 +6,7 @@
 #' blocks at the final timestep for both sets: coordinates (COORD), distance fields
 #' to \code{min(N_ANCHORS, n)} k-means anchors of the sites (EDF), multi scale
 #' spatial lags (LAG) and temporal features (TEMP: previous timestep response and
-#' site history mean, read at the nearest training site). A same timestep nearest
+#' site history mean, read at the nearest training site). A same-timestep nearest
 #' neighbour response (NN0) is built as a control. When \code{n_time == 1} the
 #' temporal block is constant (the single-timestep control).
 #'
