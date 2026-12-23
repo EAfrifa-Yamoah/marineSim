@@ -129,7 +129,9 @@ repositories.
 
 Back on GitHub: **Releases** → **Create a new release**.
 
-- **Tag**: `v2.3.0` (create it on the `main` commit being released; it matches `Version:` in `marineSim/DESCRIPTION`)
+- **Tag**: `v2.3.0`, typed as a new tag, with **Target** set to `main` so that the tag is created on the head of
+  `main` when the release is published. That head must be commit `a2cec27` (the merge of the 2.3.0 release notes)
+  or a later commit that contains it. The tag matches `Version:` in `marineSim/DESCRIPTION`.
 - **Title**: `marineSim v2.3.0 — stRF for marine SDM under data limitation (corridor depth from AusBathyTopo 250 m)`
 - **Description**: one paragraph on what the release contains, and note that it
   accompanies the MEE submission.
