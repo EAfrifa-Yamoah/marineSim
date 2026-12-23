@@ -69,8 +69,8 @@ git ls-files data/                # expect data/coast_wa.json and the four files
 | `marineSim/DESCRIPTION` | `EAfrifa-Yamoah` in URL and BugReports | your GitHub account name |
 | Manuscript | (no Data Availability Statement yet) | add one with the Zenodo DOI and repository URL (step 3) |
 
-Co-author ORCIDs are marked `TODO` in `CITATION.cff`. Adding them means Zenodo credits
-every author properly rather than just you.
+ORCIDs for all six authors are recorded in `CITATION.cff`, `.zenodo.json` and
+`marineSim/DESCRIPTION`, so Zenodo credits every author rather than just you.
 
 ---
 
@@ -156,7 +156,7 @@ later. Put the concept DOI in the README badge, where "latest" is what you want.
 - Upload type is **Software**.
 - Licence is **MIT** (Zenodo defaults to CC-BY, which is a documents licence, not a code
   licence — change it if it did not pick up the file).
-- All five authors are listed with affiliations and ORCIDs.
+- All six authors are listed with affiliations and ORCIDs.
 - Add the article DOI under **Related identifiers** as *is supplement to* once the paper
   is accepted.
 
