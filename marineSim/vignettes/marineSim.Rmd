@@ -265,15 +265,15 @@ lags <- ds$btr$LAG; colnames(lags) <- paste0("lag_", RADII_KM, "km")
 head(cbind(y = ds$y_tr, lags), 4)
 ```
 
-### 5.2 The temporal placebo
+### 5.2 The single-timestep control
 
 With a single timestep there is no history to read, and the temporal block is
-filled with the training mean at every row. This is the placebo condition of the
+filled with the training mean at every row. This is the single-timestep control of the
 article: a block that carries no information must receive a Shapley value close
 to zero, and any non zero attribution to it measures the noise floor of the
 decomposition.
 
-```{r placebo}
+```{r single-timestep-control}
 ds1 <- build_dataset(w, n = 100, n_time = 1, design = "clustered", seed = 7)
 unique(as.vector(ds1$btr$TEMP))
 ```
@@ -456,7 +456,7 @@ abline(v = 0, lty = 3)
 par(op)
 ```
 
-### 8.2 The temporal placebo and the NN0 control
+### 8.2 The single-timestep control and the NN0 control
 
 The same table can be computed by timestep span. At `n_time = 1` the temporal
 block is constant, so its Shapley value estimates the noise floor of the
@@ -484,7 +484,7 @@ intervals are wide, and the values are specific to one sample size and two
 configurations. They illustrate the machinery rather than estimate the article's
 quantities, which rest on 36 fields, five sample sizes, three designs and four
 timestep spans. What should carry over, and is worth checking against your own
-run, is the structure: a placebo value near zero at `n_time = 1`, a spatial total
+run, is the structure: a control value near zero at `n_time = 1`, a spatial total
 that dominates the gain, and a spatial lag contribution under the clustered
 design that is close to zero, because most held out cells have no site within
 the lag radii; in the article the location encodings and the temporal block

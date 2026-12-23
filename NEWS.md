@@ -81,7 +81,9 @@ Figures, tables and Makefile:
   Scripts renamed accordingly: `make_figures_S2_S4_S5.R`, `make_figure_S6.R`
   (sdmTMB) and `make_figure_S12.R`; `make_figure_S3.R`, `make_figure_S7.R` and
   `make_figure_S11.R` are new.
-* In-figure labels say control instead of placebo (Figures 3, S1 and S12).
+* In-figure labels say control instead of placebo (Figures 3, S1 and S12), as
+  do the README, the package documentation, the vignette and the engine checks
+  (single-timestep control).
 * All figure text is set in DejaVu Sans. Text drawn inside the panels (labels,
   annotations and panel tags) used to take the default sans-serif font of the
   machine, so the figures differed between machines; `figstyle.R` now sets the

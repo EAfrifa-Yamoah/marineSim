@@ -56,7 +56,7 @@ Figures S1 and S2 keep their numbers. Supplement Tables S12 to S14 are new and t
 * Figure 6 draws its isobaths from the bathymetry grid.
 * Figure 7 is redesigned: park trajectories, one map of the area of applicability over the 22 years, and change through time by latitude on a shared latitude axis.
 * Figures 7 and S8 average over the cells inside the area of applicability, because a mean over the full corridor width is dominated by the deeper, unsupported cells.
-* In-figure labels say control instead of placebo (Figures 3, S1 and S12).
+* In-figure labels say control instead of placebo (Figures 3, S1 and S12), as do the README, the package documentation, the vignette and the engine checks (single-timestep control).
 * All figure text is set in DejaVu Sans. Text drawn inside the panels (labels, annotations and panel tags) used to take the default sans-serif font of the machine, so the figures differed between machines; `figstyle.R` now sets the family for these layers as well. Figures 3, 6, S1, S3, S7 and S12 are redrawn with no change other than their text. So that the labels keep their place in the wider typeface, the park labels of Figures 6 and S7 are slightly smaller and the tag of Figure S3(f) is on two lines.
 
 ## Scripts renamed
