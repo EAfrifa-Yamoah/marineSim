@@ -1,65 +1,94 @@
 # marineSim 2.3.0 (2026-12-23)
 
-* **Corridor depth from AusBathyTopo 250 m (2026).** The case study corridor now reads depth from a crop of the
-  AusBathyTopo 250m (Australia) 2026 grid (Geoscience Australia), archived in `data/bathymetry/` with its type
-  identifier grid. At the 61 sites it agrees with measured depth far better than the 2 arc-minute ETOPO 2022 crop used
-  earlier on 23 December (Spearman 0.58 against 0.06; RMSE 3.1 m against 6.3 m). The corridor-wide results are almost
-  unchanged (82% of the corridor and 88% of corridor cell-years outside the area of applicability, against 81% and
-  87%), and the ETOPO run is kept as a comparison run (`results/case_study/sensitivity/etopo_depth`).
-* `08_case_study.R` also writes, for the yearly reconstruction, `temporal_cells.csv` (years inside the site-year area
-  of applicability, mean and trend per cell), `hovmoller_anomaly.csv` (differences from each cell's own mean by
-  latitude band, over the cells inside in every year), `park_reconstruction.csv` (yearly means over those cells at
-  each park's latitudes) and `site_depth_swap.csv` (predictions at the site locations with measured and with gridded
-  depth).
-* Figure 7 is redesigned: park trajectories, one map of the area of applicability over the 22 years, and change
-  through time by latitude on a shared latitude axis. Figure 6 draws its isobaths from the bathymetry grid itself.
-  Figure S11 compares three depth surfaces.
-* `08c_corridor_sensitivity.R` compares five runs and tabulates the agreement of both grids with measured depth and
-  the depth swap; `sensitivity_grid_vs_idw.csv` is replaced by `sensitivity_depth_surfaces.csv`.
+No simulation result changes. This release responds to a collaborator review of
+the case study maps and of the description of the simulated fields. Depth over
+the case study corridor is now read from a bathymetry grid, the corridor
+results are reported with comparison runs and sensitivity tables, and the
+simulated fields are documented with their semivariograms. The validation,
+importance, rolling-origin and interval results of the case study do not depend
+on the corridor and are identical to those of 2.2.0.
 
-No simulation result changes. Responds to a collaborator review of the case study
-maps and of the description of the simulated fields.
+Case study corridor:
 
-* `analysis/08_case_study.R`: depth at the corridor cells is read from a bathymetry
-  grid (NOAA ETOPO 2022 at 2 arc-minutes, archived in `data/bathymetry/` with its
-  provenance; `CASE_BATHY` points at any other grid) instead of being interpolated
-  from the sites; habitat rank is taken from the
-  nearest site; the inverse distance weighting of the remaining covariates is
-  declared as constants (power 2, 4 nearest sites for the static map, 6 for the
-  yearly fields, no search radius). The static and site-year areas of applicability
-  use permutation importance and, for the static map, `area_of_applicability()` of
-  the package (index scaled by the mean nearest-neighbour distance). `meta.json`
-  gains a corridor summary and the agreement of gridded and in-situ depth at the
-  sites. `CASE_DEPTH=idw` reproduces the 2.2.0 depth surface for comparison.
-  The archived `results/case_study/corridor.csv`, `hovmoller.csv`,
-  `depth_profile.csv`, `meta.json` and Figures 6, 7 and S8 are regenerated with
-  the bathymetry grid: 81% of the corridor and 87% of corridor cell-years now lie
-  outside the area of applicability (7% and 30% in 2.2.0). Validation,
-  importance, rolling-origin and interval results do not depend on the corridor
-  and are identical to those of 2.2.0.
-* New `analysis/08b_corridor_geometry.R`: distance of every corridor cell and site
-  to the nearest land and of every cell to the nearest site (Figure S7).
-* New `analysis/09_field_stationarity.R`: empirical semivariograms of the simulated
-  fields against the nominal Matern model, and the range convention (Figure S3).
-* Supplement figures renumbered in order of appearance (S3 and S7 are new; the
-  former S3 to S5 are S4 to S6 and the former S6 to S9 are S8 to S11). Figure
-  scripts renamed accordingly. In-figure labels say control instead of placebo
-  (Figures 3, S1 and S11).
+* **Corridor depth from AusBathyTopo 250 m (2026).** `analysis/08_case_study.R`
+  reads depth at the corridor cells from a crop of the AusBathyTopo 250m
+  (Australia) 2026 grid (Geoscience Australia) instead of interpolating it from
+  the sites. The crop is archived in `data/bathymetry/` with its type
+  identifier grid and its provenance; land cells of the grid are treated as
+  zero depth, and `CASE_BATHY` points at any other grid readable by terra. At
+  the 61 sites the gridded depth agrees with measured depth with a Spearman
+  correlation of 0.58 and an RMSE of 3.1 m. With this depth, 82% of the
+  corridor and 88% of corridor cell-years lie outside the area of applicability
+  (7% and 30% in 2.2.0, where interpolation from the sites could not return
+  water deeper than the deepest site).
+* Habitat rank at a corridor cell is taken from the nearest site, and the
+  inverse distance weighting of the remaining covariates is declared as
+  constants (power 2, 4 nearest sites for the static map, 6 for the yearly
+  fields, no search radius). The static and site-year areas of applicability
+  use permutation importance and, for the static map, `area_of_applicability()`
+  of the package (index scaled by the mean nearest-neighbour distance).
+  `meta.json` gains a corridor summary and the agreement of gridded and in-situ
+  depth at the sites. The archived `corridor.csv`, `hovmoller.csv`,
+  `depth_profile.csv`, `sites.csv` and `meta.json` are regenerated, as are
+  Figures 6, 7 and S8.
+* Yearly reconstruction. `hovmoller.csv` now also holds, for each latitude band
+  and year, the mean prediction over the cells inside the site-year area of
+  applicability and the share of cells outside it, and `temporal_support.csv`
+  counts cell-years outside by year, latitude zone and depth class. New
+  outputs: `temporal_cells.csv` (years inside the site-year area of
+  applicability, mean and trend per cell), `hovmoller_anomaly.csv` (differences
+  from each band's own mean, over the cells inside in every year),
+  `park_reconstruction.csv` (yearly means over those cells at each park's
+  latitudes) and `site_depth_swap.csv` (predictions at the site locations with
+  measured and with gridded depth).
+* Comparison runs. `08_case_study.R` gains `CASE_DOMAIN` (corridor,
+  nearshore_land, sampled_depth) and `CASE_DEPTH=idw`, which reproduces the
+  site-interpolated depth of 2.2.0. Four runs are archived in
+  `results/case_study/sensitivity/`: `etopo_depth` (depth from a crop of NOAA
+  ETOPO 2022 at 2 arc-minutes, also in `data/bathymetry/`), `idw_depth`,
+  `nearshore_land` and `sampled_depth`. Only their corridor outputs are
+  archived, because their site-based outputs are identical to those of the main
+  run. The coarse ETOPO grid agrees poorly with measured depth at the sites
+  (Spearman 0.06; RMSE 6.3 m), yet the corridor-wide results are almost
+  unchanged (81% and 87% outside, against 82% and 88%).
+* New scripts: `08a_bathymetry_crop.R` (writes the two bathymetry crops),
+  `08b_corridor_geometry.R` (distance of every corridor cell and site to the
+  nearest land and of every cell to the nearest site; Figure S7),
+  `08c_corridor_sensitivity.R` (the main run against the four comparison runs,
+  the agreement of both grids with measured depth and the depth swap at the
+  sites; Tables S12 and S13), `08d_aoa_sensitivity.R` (flagged share under
+  alternative weights, thresholds and depth error; Table S14) and
+  `08e_manuscript_values.R` (ledger of every corridor number quoted in the
+  article, `results/case_study/manuscript_values.csv`).
 
-* `08_case_study.R` gains `CASE_DOMAIN` (corridor, nearshore_land, sampled_depth) and treats land cells of the grid as
-  zero depth. Latitude by year summaries (`hovmoller.csv`) now hold, for each band and year, the mean prediction over
-  the cells inside the site-year area of applicability and the share of cells outside it; `temporal_support.csv`
-  counts cell-years outside by year, latitude zone and depth class. Figures 7 and S8 are redrawn on these summaries,
-  because a mean over the full corridor width is dominated by the deeper, unsupported cells.
-* New `analysis/08a_bathymetry_crop.R` (writes the bathymetry crop), `08c_corridor_sensitivity.R` (the corridor under
-  site-interpolated depth and under two restricted domains; Tables S12 and S13), `08d_aoa_sensitivity.R` (flagged
-  share under alternative weights, thresholds and depth error; Table S14) and `08e_manuscript_values.R` (ledger of
-  every corridor number quoted in the article, `results/case_study/manuscript_values.csv`). The three comparison
-  runs are archived in `results/case_study/sensitivity/`.
-* New Figure S11 (corridor depth and area of applicability under the two depth surfaces,
-  `figures/scripts/make_figure_S11.R`); the former Figure S11 is Figure S12 and its script is `make_figure_S12.R`.
-  Supplement Tables S12 to S14 are new and the former Tables S12 to S19 are S15 to S22.
-* `make sensitivity` runs the three comparison runs and the sensitivity tables; `make case` now also writes the ledger.
+Simulated fields:
+
+* New `analysis/09_field_stationarity.R`: empirical semivariograms of the
+  simulated fields against the nominal Matern model, and the range convention
+  (Supplement S2, Figure S3).
+
+Figures, tables and Makefile:
+
+* Figure 6 draws its isobaths from the bathymetry grid. Figure 7 is redesigned:
+  park trajectories, one map of the area of applicability over the 22 years,
+  and change through time by latitude on a shared latitude axis. Figures 7 and
+  S8 average over the cells inside the area of applicability, because a mean
+  over the full corridor width is dominated by the deeper, unsupported cells.
+* Supplement figures are numbered in order of appearance. Figures S3 (field
+  semivariograms), S7 (corridor geometry) and S11 (corridor depth and area of
+  applicability under the three depth surfaces) are new; the former S3 to S5
+  are S4 to S6, the former S6 to S8 are S8 to S10 and the former S9 is S12.
+  Scripts renamed accordingly: `make_figures_S2_S4_S5.R`, `make_figure_S6.R`
+  (sdmTMB) and `make_figure_S12.R`; `make_figure_S3.R`, `make_figure_S7.R` and
+  `make_figure_S11.R` are new.
+* In-figure labels say control instead of placebo (Figures 3, S1 and S12).
+* Supplement Tables S12 to S14 are new and the former Tables S12 to S19 are S15
+  to S22.
+* `make case` also runs the corridor geometry. `make sensitivity` runs the four
+  comparison runs, the sensitivity tables and the ledger; `make ledger` and
+  `make corridor` rebuild the tables, the ledger and the corridor geometry from
+  the archived results without the monitoring data. `make fields` writes the
+  semivariograms and is part of `make all`.
 
 # marineSim 2.2.0 (2026-12-14)
 
