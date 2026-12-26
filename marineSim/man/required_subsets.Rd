@@ -11,7 +11,7 @@ A list of character vectors.
 }
 \description{
 The 16 subsets of \code{BLOCKS} needed for an exact Shapley decomposition,
-plus four control coalitions involving the same timestep nearest neighbour
+plus four control coalitions involving the same-timestep nearest neighbour
 response (NN0): \{NN0\}, \{NN0, TEMP\}, \{COORD, EDF, LAG, NN0\} and
 \{COORD, EDF, LAG, NN0, TEMP\}.
 }
